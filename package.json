@@ -1,0 +1,28 @@
+{
+  "name": "campusloop",
+  "version": "1.0.0",
+  "description": "Smart Campus Marketplace and Lost & Found Platform",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run dev:server & npm run dev:client",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=server && npm run build --workspace=client",
+    "test": "npm run test --workspace=server && npm run test --workspace=client",
+    "typecheck": "npm run typecheck --workspace=server && npm run typecheck --workspace=client",
+    "lint": "npm run lint --workspace=server && npm run lint --workspace=client"
+  },
+  "keywords": [
+    "campusloop",
+    "marketplace",
+    "lost-and-found",
+    "mern",
+    "typescript"
+  ],
+  "author": "CampusLoop Team",
+  "license": "MIT"
+}
