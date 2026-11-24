@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { ZodError } from 'zod';
 import { AppError } from '../utils/appError.js';
 import { sendError } from '../utils/apiResponse.js';
 import { env } from '../config/env.js';
@@ -11,6 +12,16 @@ export const errorHandler = (
 ): void => {
   if (err instanceof AppError) {
     sendError(res, err.message, err.statusCode, err.errors);
+    return;
+  }
+
+  // Handle Zod validation errors
+  if (err instanceof ZodError) {
+    const errorDetails = err.errors.map((e) => ({
+      field: e.path.join('.'),
+      message: e.message,
+    }));
+    sendError(res, err.errors[0]?.message || 'Validation error', 400, errorDetails, 'VALIDATION_ERROR');
     return;
   }
 

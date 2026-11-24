@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Search, MessageSquare, ShieldCheck, Activity, Menu, X } from 'lucide-react';
+import { ShoppingBag, Search, MessageSquare, Activity, Menu, X, LogIn, User, LogOut, Users } from 'lucide-react';
 import { useHealth } from '../../hooks/useHealth';
+import { useAuth } from '../../hooks/useAuth';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { data: health, isLoading, isError } = useHealth();
+  const { user, isAuthenticated, logout } = useAuth();
   const location = useLocation();
 
   const navLinks = [
@@ -26,7 +28,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-xl tracking-tight text-slate-900">CampusLoop</span>
               <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 border border-indigo-200">
-                Phase 1
+                Phase 2
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium leading-none">Smart Campus Platform</p>
@@ -53,10 +55,25 @@ export const Navbar: React.FC = () => {
               </Link>
             );
           })}
+
+          {user?.role === 'ADMIN' && (
+            <Link
+              to="/admin/users"
+              className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition ${
+                location.pathname === '/admin/users'
+                  ? 'bg-purple-50 text-purple-700'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <Users className="h-4 w-4 text-purple-600" />
+              <span>Admin Users</span>
+            </Link>
+          )}
         </nav>
 
-        {/* Right Section: System Health Indicator */}
+        {/* Right Section: System Health & Auth State */}
         <div className="hidden sm:flex items-center gap-3">
+          {/* Health indicator */}
           <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm">
             <Activity className="h-3.5 w-3.5 text-slate-400" />
             <span className="text-slate-500">API:</span>
@@ -80,12 +97,44 @@ export const Navbar: React.FC = () => {
 
           <div className="h-4 w-[1px] bg-slate-200"></div>
 
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-              <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" />
-              v1.0.0
-            </span>
-          </div>
+          {/* User Auth controls */}
+          {isAuthenticated && user ? (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/profile"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition"
+              >
+                <User className="h-3.5 w-3.5 text-indigo-600" />
+                <span>{user.name}</span>
+                <span className="rounded-full bg-indigo-50 px-1.5 py-0.2 text-[10px] text-indigo-700 font-bold">
+                  {user.role}
+                </span>
+              </Link>
+              <button
+                onClick={() => logout()}
+                className="flex items-center gap-1 rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition"
+                title="Log out"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/login"
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
+              >
+                <LogIn className="h-3.5 w-3.5" />
+                <span>Sign In</span>
+              </Link>
+              <Link
+                to="/register"
+                className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 transition"
+              >
+                Register
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Mobile menu button */}
@@ -102,7 +151,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile navigation drawer */}
       {mobileMenuOpen && (
-        <div className="border-b border-slate-200 bg-white px-4 py-3 sm:hidden">
+        <div className="border-b border-slate-200 bg-white px-4 py-3 sm:hidden space-y-2">
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -118,7 +167,57 @@ export const Navbar: React.FC = () => {
                 </Link>
               );
             })}
+            {user?.role === 'ADMIN' && (
+              <Link
+                to="/admin/users"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-purple-700 hover:bg-purple-50"
+              >
+                <Users className="h-4 w-4 text-purple-600" />
+                <span>Admin Users</span>
+              </Link>
+            )}
           </nav>
+
+          <div className="border-t border-slate-100 pt-3">
+            {isAuthenticated && user ? (
+              <div className="flex items-center justify-between">
+                <Link
+                  to="/profile"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm font-semibold text-indigo-600"
+                >
+                  {user.name} ({user.role})
+                </Link>
+                <button
+                  onClick={() => {
+                    logout();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="text-xs text-rose-600 font-medium"
+                >
+                  Log out
+                </button>
+              </div>
+            ) : (
+              <div className="flex gap-2">
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 text-center py-2 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 text-center py-2 rounded-lg bg-indigo-600 text-sm font-semibold text-white"
+                >
+                  Register
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </header>
