@@ -10,6 +10,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
+    "seed:marketplace": "tsx src/scripts/seedMarketplace.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --ext .ts",
     "test": "vitest run"

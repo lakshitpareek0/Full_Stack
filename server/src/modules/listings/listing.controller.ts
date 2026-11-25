@@ -1,0 +1,92 @@
+import { Request, Response, NextFunction } from 'express';
+import { ListingService } from './listing.service.js';
+import {
+  createListingSchema,
+  updateListingSchema,
+  updateListingStatusSchema,
+  queryListingSchema,
+} from './listing.validation.js';
+import { sendSuccess } from '../../utils/apiResponse.js';
+
+export class ListingController {
+  public static async create(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const validatedData = createListingSchema.parse(req.body);
+      const listing = await ListingService.createListing(req.user!._id.toString(), validatedData);
+      sendSuccess(res, { listing }, 'Listing created successfully', 201);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getAll(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const queryParams = queryListingSchema.parse(req.query);
+      const result = await ListingService.queryListings(queryParams);
+      sendSuccess(res, result, 'Listings retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getById(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const targetId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const listing = await ListingService.getListingById(targetId);
+      sendSuccess(res, { listing }, 'Listing details retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async update(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const targetId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const validatedData = updateListingSchema.parse(req.body);
+      const listing = await ListingService.updateListing(
+        targetId,
+        req.user!._id.toString(),
+        req.user!.role,
+        validatedData,
+      );
+      sendSuccess(res, { listing }, 'Listing updated successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async delete(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const targetId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      await ListingService.deleteListing(targetId, req.user!._id.toString(), req.user!.role);
+      sendSuccess(res, null, 'Listing deleted successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async updateStatus(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const targetId = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const { status } = updateListingStatusSchema.parse(req.body);
+      const listing = await ListingService.updateStatus(
+        targetId,
+        req.user!._id.toString(),
+        req.user!.role,
+        status,
+      );
+      sendSuccess(res, { listing }, `Listing status updated to ${status}`);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async getMyListings(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const listings = await ListingService.getMyListings(req.user!._id.toString());
+      sendSuccess(res, { listings }, 'User listings retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+}

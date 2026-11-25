@@ -171,16 +171,16 @@ npm run build
 
 - 👉 **[Phase 1 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_1_IMPLEMENTATION.md)** (Repository Foundation & Architecture)
 - 👉 **[Phase 2 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_2_IMPLEMENTATION.md)** (Authentication, User Profiles & Authorization)
+- 👉 **[Phase 3 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_3_IMPLEMENTATION.md)** (Marketplace Backend & Database)
+- 👉 **[Marketplace API Documentation](file:///Users/admin/Desktop/campus_loop/docs/api/marketplace.md)**
 - 👉 **[Technology Stack Specification](file:///Users/admin/Desktop/campus_loop/tech_stack.md)**
 
-### Phase 2 Complete Checklist
-- [x] User Mongoose model with bcrypt password hashing
-- [x] JWT authentication and secure `httpOnly` cookie session management
-- [x] Duplicate email rejection and schema validation via Zod
-- [x] Role-based authorization (`STUDENT`, `ADMIN`)
-- [x] Account suspension enforcement
-- [x] Self-service profile management and password changing
-- [x] Development administrator seed script (`npm run seed:admin --workspace=server`)
-- [x] Client session management via Zustand and TanStack Query
-- [x] Protected route guards (`ProtectedRoute`, `AdminRoute`)
-- [x] Complete automated test suite (27 tests passing)
+### Phase 3 Complete Checklist
+- [x] Category Mongoose model and public discovery endpoints
+- [x] Listing Mongoose model with price, condition, location, and image support
+- [x] Listing CRUD operations with strict ownership authorization
+- [x] Full-text search and multi-criteria filtering (category, type, price, condition)
+- [x] Dynamic sorting (`newest`, `oldest`, `price_asc`, `price_desc`) and pagination
+- [x] State-machine validated listing status transitions
+- [x] Development marketplace seeder (`npm run seed:marketplace --workspace=server`)
+- [x] Full API documentation and 18 new automated integration tests (45 total passing)
