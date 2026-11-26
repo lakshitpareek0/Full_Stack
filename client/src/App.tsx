@@ -8,6 +8,11 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { ProfilePage } from './pages/profile/ProfilePage';
 import { AdminUsersPage } from './pages/admin/AdminUsersPage';
+import { MarketplacePage } from './pages/marketplace/MarketplacePage';
+import { ListingDetailPage } from './pages/marketplace/ListingDetailPage';
+import { CreateListingPage } from './pages/marketplace/CreateListingPage';
+import { EditListingPage } from './pages/marketplace/EditListingPage';
+import { MyListingsPage } from './pages/marketplace/MyListingsPage';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AdminRoute } from './components/auth/AdminRoute';
 
@@ -29,6 +34,32 @@ export const App: React.FC = () => {
             <Route index element={<HomePage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
+            <Route path="marketplace" element={<MarketplacePage />} />
+            <Route path="marketplace/:id" element={<ListingDetailPage />} />
+            <Route
+              path="marketplace/create"
+              element={
+                <ProtectedRoute>
+                  <CreateListingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="marketplace/:id/edit"
+              element={
+                <ProtectedRoute>
+                  <EditListingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="marketplace/my"
+              element={
+                <ProtectedRoute>
+                  <MyListingsPage />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="profile"
               element={

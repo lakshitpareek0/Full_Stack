@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Search, MessageSquare, Activity, Menu, X, LogIn, User, LogOut, Users } from 'lucide-react';
+import { ShoppingBag, Search, MessageSquare, Activity, Menu, X, LogIn, User, LogOut, Users, PlusCircle } from 'lucide-react';
 import { useHealth } from '../../hooks/useHealth';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -28,7 +28,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-xl tracking-tight text-slate-900">CampusLoop</span>
               <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 border border-indigo-200">
-                Phase 2
+                Phase 4
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium leading-none">Smart Campus Platform</p>
@@ -39,7 +39,7 @@ export const Navbar: React.FC = () => {
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => {
             const Icon = link.icon;
-            const isActive = location.pathname === link.path;
+            const isActive = location.pathname.startsWith(link.path);
             return (
               <Link
                 key={link.path}
@@ -96,6 +96,17 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="h-4 w-[1px] bg-slate-200"></div>
+
+          {/* Quick Post CTA for Authenticated Users */}
+          {isAuthenticated && (
+            <Link
+              to="/marketplace/create"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition"
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              Post
+            </Link>
+          )}
 
           {/* User Auth controls */}
           {isAuthenticated && user ? (
@@ -175,6 +186,16 @@ export const Navbar: React.FC = () => {
               >
                 <Users className="h-4 w-4 text-purple-600" />
                 <span>Admin Users</span>
+              </Link>
+            )}
+            {isAuthenticated && (
+              <Link
+                to="/marketplace/create"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold text-indigo-600 hover:bg-indigo-50"
+              >
+                <PlusCircle className="h-4 w-4" />
+                <span>Post a Listing</span>
               </Link>
             )}
           </nav>

@@ -14,6 +14,9 @@ const envSchema = z.object({
   MONGODB_URI: z.string().default('mongodb://localhost:27017/campusloop'),
   JWT_SECRET: z.string().default('dev_secret_key_minimum_32_characters_long_for_security'),
   JWT_EXPIRES_IN: z.string().default('7d'),
+  CLOUDINARY_CLOUD_NAME: z.string().default(''),
+  CLOUDINARY_API_KEY: z.string().default(''),
+  CLOUDINARY_API_SECRET: z.string().default(''),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
