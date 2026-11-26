@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Search, MessageSquare, Activity, Menu, X, LogIn, User, LogOut, Users, PlusCircle } from 'lucide-react';
+import { ShoppingBag, Search, MessageSquare, Activity, Menu, X, LogIn, User, LogOut, Users, PlusCircle, ShieldCheck } from 'lucide-react';
 import { useHealth } from '../../hooks/useHealth';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -28,7 +28,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-xl tracking-tight text-slate-900">CampusLoop</span>
               <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 border border-indigo-200">
-                Phase 4
+                Phase 5
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium leading-none">Smart Campus Platform</p>
@@ -55,6 +55,20 @@ export const Navbar: React.FC = () => {
               </Link>
             );
           })}
+
+          {isAuthenticated && (
+            <Link
+              to="/claims/my"
+              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition ${
+                location.pathname === '/claims/my'
+                  ? 'bg-amber-50 text-amber-700'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4 text-amber-600" />
+              <span>My Claims</span>
+            </Link>
+          )}
 
           {user?.role === 'ADMIN' && (
             <Link
@@ -178,7 +192,22 @@ export const Navbar: React.FC = () => {
                 </Link>
               );
             })}
-            {user?.role === 'ADMIN' && (
+            {isAuthenticated && (
+              <Link
+                to="/claims/my"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  location.pathname === '/claims/my'
+                    ? 'bg-amber-50 text-amber-700'
+                    : 'text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <ShieldCheck className="h-4 w-4 text-amber-600" />
+                <span>My Claims</span>
+              </Link>
+            )}
+
+          {user?.role === 'ADMIN' && (
               <Link
                 to="/admin/users"
                 onClick={() => setMobileMenuOpen(false)}

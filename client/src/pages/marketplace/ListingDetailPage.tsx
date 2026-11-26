@@ -9,9 +9,12 @@ import {
   Mail,
   ChevronLeft,
   AlertCircle,
+  ShieldCheck,
 } from 'lucide-react';
 import { marketplaceApi } from '../../lib/marketplaceApi';
 import { useAuth } from '../../hooks/useAuth';
+import { ClaimModal } from '../../components/claims/ClaimModal';
+import { ClaimsReviewList } from '../../components/claims/ClaimsReviewList';
 
 export const ListingDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -20,6 +23,7 @@ export const ListingDetailPage: React.FC = () => {
   const { user } = useAuth();
   const [selectedImage, setSelectedImage] = useState(0);
   const [actionError, setActionError] = useState('');
+  const [isClaimModalOpen, setIsClaimModalOpen] = useState(false);
 
   const { data: listing, isLoading, isError, error } = useQuery({
     queryKey: ['listing-detail', id],
@@ -255,17 +259,49 @@ export const ListingDetailPage: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-3">
+              {(listing.type === 'FOUND' || listing.type === 'LOST') && (
+                <button
+                  onClick={() => {
+                    if (!user) {
+                      navigate('/login');
+                      return;
+                    }
+                    setIsClaimModalOpen(true);
+                  }}
+                  disabled={listing.status === 'COMPLETED'}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-600 py-3.5 text-sm font-bold text-white shadow-md hover:bg-amber-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  {listing.status === 'COMPLETED' ? 'Claim Resolved' : 'Submit Ownership Claim'}
+                </button>
+              )}
+
               <button
                 onClick={() => alert(`Contact seller directly at ${listing.ownerId?.email}. Real-time in-app messaging unlocks in Phase 6!`)}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3.5 text-sm font-bold text-white shadow-md hover:bg-indigo-700 transition"
               >
                 <Mail className="h-4 w-4" />
-                Contact Seller
+                Contact {listing.type === 'FOUND' || listing.type === 'LOST' ? 'Reporter' : 'Seller'}
               </button>
             </div>
           )}
         </div>
       </div>
+
+      {/* Owner Claims Review Section for Lost/Found Listings */}
+      {isOwner && (listing.type === 'FOUND' || listing.type === 'LOST') && (
+        <div className="pt-8 border-t border-slate-200">
+          <ClaimsReviewList listingId={listing._id} />
+        </div>
+      )}
+
+      {/* Claim Modal */}
+      <ClaimModal
+        listingId={listing._id}
+        listingTitle={listing.title}
+        isOpen={isClaimModalOpen}
+        onClose={() => setIsClaimModalOpen(false)}
+      />
     </div>
   );
 };

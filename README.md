@@ -173,16 +173,17 @@ npm run build
 - 👉 **[Phase 2 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_2_IMPLEMENTATION.md)** (Authentication, User Profiles & Authorization)
 - 👉 **[Phase 3 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_3_IMPLEMENTATION.md)** (Marketplace Backend & Database)
 - 👉 **[Phase 4 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_4_IMPLEMENTATION.md)** (Marketplace Frontend & Cloudinary Uploads)
+- 👉 **[Phase 5 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_5_IMPLEMENTATION.md)** (Lost & Found and Ownership Claims)
 - 👉 **[Marketplace API Documentation](file:///Users/admin/Desktop/campus_loop/docs/api/marketplace.md)**
 - 👉 **[Technology Stack Specification](file:///Users/admin/Desktop/campus_loop/tech_stack.md)**
 
-### Phase 4 Complete Checklist
-- [x] Responsive marketplace landing page with search, filters, and pagination
-- [x] Listing card component with status overlays and condition badges
-- [x] Comprehensive listing detail view with multi-image gallery
-- [x] Create listing form with client validation and automated redirect
-- [x] Edit listing flow with owner-only access controls
-- [x] Student personal listings management dashboard (`/marketplace/my`)
-- [x] Multer and Cloudinary image upload endpoints with offline fallbacks
-- [x] Skeleton loading states, empty search states, and error alerts
-- [x] 51 automated tests passing across client and server
+### Phase 5 Complete Checklist
+- [x] Dedicated Lost & Found portal with LOST/FOUND filters and instant search
+- [x] Streamlined report item form with photo upload and location details
+- [x] Claim model with compound indexes and status validation state machine
+- [x] Self-claim and duplicate pending claim prevention
+- [x] Finder ownership claim review workflow with Approve/Reject decisions and feedback
+- [x] Automatic listing resolution to COMPLETED upon claim approval
+- [x] In-app notification model and endpoints for claim status updates
+- [x] Claimant status tracking dashboard (`/claims/my`)
+- [x] 65 automated tests passing across client and server (100% pass rate)

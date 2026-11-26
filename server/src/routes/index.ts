@@ -5,6 +5,8 @@ import { userRoutes } from '../modules/users/users.routes.js';
 import { categoryRoutes } from '../modules/categories/category.routes.js';
 import { listingRoutes } from '../modules/listings/listing.routes.js';
 import { uploadRoutes } from '../modules/upload/upload.routes.js';
+import { claimRoutes } from '../modules/claims/claim.routes.js';
+import { notificationRoutes } from '../modules/notifications/notification.routes.js';
 
 const router = Router();
 
@@ -25,5 +27,11 @@ router.use('/listings', listingRoutes);
 
 // Mount Upload Routes
 router.use('/upload', uploadRoutes);
+
+// Mount Claims Routes
+router.use('/claims', claimRoutes);
+
+// Mount Notifications Routes
+router.use('/notifications', notificationRoutes);
 
 export const apiRouter = router;

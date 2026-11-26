@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ShoppingBag, Search, Database, Server, Cpu, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useHealth } from '../hooks/useHealth';
 
@@ -141,31 +142,37 @@ export const HomePage: React.FC = () => {
       <div className="mt-12">
         <h3 className="text-lg font-bold text-slate-900 mb-6">Application Module Architecture</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow transition">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 mb-4">
+          <Link
+            to="/marketplace"
+            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow hover:border-indigo-200 transition group"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 mb-4 group-hover:bg-indigo-600 group-hover:text-white transition">
               <ShoppingBag className="h-6 w-6" />
             </div>
             <h4 className="font-bold text-slate-900 text-base">Campus Marketplace</h4>
             <p className="text-xs text-slate-500 mt-2">
               Browse, buy, and sell second-hand academic essentials, electronics, and books across campus.
             </p>
-            <span className="inline-block mt-4 text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">
-              Planned for Phase 3-4
+            <span className="inline-block mt-4 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+              Live in Phase 3-4 ✓
             </span>
-          </div>
+          </Link>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow transition">
-            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-50 text-amber-600 mb-4">
+          <Link
+            to="/lost-and-found"
+            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow hover:border-amber-200 transition group"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-50 text-amber-600 mb-4 group-hover:bg-amber-600 group-hover:text-white transition">
               <Search className="h-6 w-6" />
             </div>
             <h4 className="font-bold text-slate-900 text-base">Lost &amp; Found</h4>
             <p className="text-xs text-slate-500 mt-2">
               Report lost and found items with evidence upload and structured ownership claim verification.
             </p>
-            <span className="inline-block mt-4 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md">
-              Planned for Phase 5
+            <span className="inline-block mt-4 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+              Live in Phase 5 ✓
             </span>
-          </div>
+          </Link>
 
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow transition">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 mb-4">
