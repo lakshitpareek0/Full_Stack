@@ -7,6 +7,7 @@ import { listingRoutes } from '../modules/listings/listing.routes.js';
 import { uploadRoutes } from '../modules/upload/upload.routes.js';
 import { claimRoutes } from '../modules/claims/claim.routes.js';
 import { notificationRoutes } from '../modules/notifications/notification.routes.js';
+import chatRoutes from '../modules/chat/chat.routes.js';
 
 const router = Router();
 
@@ -33,5 +34,8 @@ router.use('/claims', claimRoutes);
 
 // Mount Notifications Routes
 router.use('/notifications', notificationRoutes);
+
+// Mount Real-Time Chat Routes
+router.use('/chat', chatRoutes);
 
 export const apiRouter = router;

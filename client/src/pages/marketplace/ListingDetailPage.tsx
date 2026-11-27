@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { marketplaceApi } from '../../lib/marketplaceApi';
 import { useAuth } from '../../hooks/useAuth';
+import { chatApi } from '../../lib/chatApi';
 import { ClaimModal } from '../../components/claims/ClaimModal';
 import { ClaimsReviewList } from '../../components/claims/ClaimsReviewList';
 
@@ -277,11 +278,25 @@ export const ListingDetailPage: React.FC = () => {
               )}
 
               <button
-                onClick={() => alert(`Contact seller directly at ${listing.ownerId?.email}. Real-time in-app messaging unlocks in Phase 6!`)}
+                onClick={async () => {
+                  if (!user) {
+                    navigate('/login');
+                    return;
+                  }
+                  try {
+                    const conv = await chatApi.getOrCreateConversation(
+                      listing.ownerId._id,
+                      listing._id,
+                    );
+                    navigate(`/messages?conversationId=${conv._id}`);
+                  } catch (err: any) {
+                    setActionError(err.message || 'Failed to start conversation');
+                  }
+                }}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3.5 text-sm font-bold text-white shadow-md hover:bg-indigo-700 transition"
               >
                 <Mail className="h-4 w-4" />
-                Contact {listing.type === 'FOUND' || listing.type === 'LOST' ? 'Reporter' : 'Seller'}
+                Message {listing.type === 'FOUND' || listing.type === 'LOST' ? 'Reporter' : 'Seller'}
               </button>
             </div>
           )}

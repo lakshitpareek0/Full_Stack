@@ -1,12 +1,16 @@
+import http from 'http';
 import { createApp } from './app.js';
 import { db } from './config/database.js';
 import { env } from './config/env.js';
+import { initSocket } from './socket/socket.js';
 
 const app = createApp();
+const httpServer = http.createServer(app);
+initSocket(httpServer);
 
 const startServer = async () => {
   try {
-    const server = app.listen(env.PORT, () => {
+    const server = httpServer.listen(env.PORT, () => {
       console.log(`=========================================`);
       console.log(`🚀 CampusLoop API Server running`);
       console.log(`📡 Environment: ${env.NODE_ENV}`);

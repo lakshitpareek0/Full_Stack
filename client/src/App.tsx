@@ -16,6 +16,7 @@ import { MyListingsPage } from './pages/marketplace/MyListingsPage';
 import { LostAndFoundPage } from './pages/lost-found/LostAndFoundPage';
 import { ReportItemPage } from './pages/lost-found/ReportItemPage';
 import { MyClaimsPage } from './pages/lost-found/MyClaimsPage';
+import { MessagesPage } from './pages/chat/MessagesPage';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AdminRoute } from './components/auth/AdminRoute';
 
@@ -77,6 +78,14 @@ export const App: React.FC = () => {
               element={
                 <ProtectedRoute>
                   <MyClaimsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="messages"
+              element={
+                <ProtectedRoute>
+                  <MessagesPage />
                 </ProtectedRoute>
               }
             />
