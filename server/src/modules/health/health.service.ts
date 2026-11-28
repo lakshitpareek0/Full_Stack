@@ -1,6 +1,7 @@
 import os from 'os';
 import { db } from '../../config/database.js';
 import { env } from '../../config/env.js';
+import { cacheService } from '../../config/redis.js';
 
 export interface HealthStatus {
   status: 'UP' | 'DEGRADED' | 'DOWN';
@@ -24,6 +25,12 @@ export interface HealthStatus {
     connected: boolean;
     host?: string;
     name?: string;
+  };
+  cache: {
+    connected: boolean;
+    hits: number;
+    misses: number;
+    hitRatio: number;
   };
 }
 
@@ -54,6 +61,12 @@ export class HealthService {
         connected: dbStatus.connected,
         host: dbStatus.host,
         name: dbStatus.name,
+      },
+      cache: {
+        connected: cacheService.getMetrics().connected,
+        hits: cacheService.getMetrics().hits,
+        misses: cacheService.getMetrics().misses,
+        hitRatio: cacheService.getMetrics().hitRatio,
       },
     };
   }

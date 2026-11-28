@@ -21,6 +21,12 @@ export interface HealthData {
     host?: string;
     name?: string;
   };
+  cache?: {
+    connected: boolean;
+    hits: number;
+    misses: number;
+    hitRatio: number;
+  };
 }
 
 export interface ApiResponse<T> {
