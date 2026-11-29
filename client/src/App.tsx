@@ -8,6 +8,7 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { ProfilePage } from './pages/profile/ProfilePage';
 import { AdminUsersPage } from './pages/admin/AdminUsersPage';
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { MarketplacePage } from './pages/marketplace/MarketplacePage';
 import { ListingDetailPage } from './pages/marketplace/ListingDetailPage';
 import { CreateListingPage } from './pages/marketplace/CreateListingPage';
@@ -102,6 +103,14 @@ export const App: React.FC = () => {
               element={
                 <AdminRoute>
                   <AdminUsersPage />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="admin/dashboard"
+              element={
+                <AdminRoute>
+                  <AdminDashboardPage />
                 </AdminRoute>
               }
             />

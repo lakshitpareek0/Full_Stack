@@ -8,6 +8,8 @@ import { uploadRoutes } from '../modules/upload/upload.routes.js';
 import { claimRoutes } from '../modules/claims/claim.routes.js';
 import { notificationRoutes } from '../modules/notifications/notification.routes.js';
 import chatRoutes from '../modules/chat/chat.routes.js';
+import reportRoutes from '../modules/reports/report.routes.js';
+import adminAnalyticsRoutes from '../modules/admin/admin.analytics.routes.js';
 
 const router = Router();
 
@@ -37,5 +39,11 @@ router.use('/notifications', notificationRoutes);
 
 // Mount Real-Time Chat Routes
 router.use('/chat', chatRoutes);
+
+// Mount Reports Routes
+router.use('/reports', reportRoutes);
+
+// Mount Admin Management & Analytics Routes
+router.use('/admin', adminAnalyticsRoutes);
 
 export const apiRouter = router;

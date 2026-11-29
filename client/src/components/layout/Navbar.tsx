@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, Search, MessageSquare, Activity, Menu, X, LogIn, User, LogOut, Users, PlusCircle, ShieldCheck } from 'lucide-react';
+import { ShoppingBag, Search, MessageSquare, Activity, Menu, X, LogIn, User, LogOut, PlusCircle, ShieldCheck, LayoutDashboard } from 'lucide-react';
 import { useHealth } from '../../hooks/useHealth';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -28,7 +28,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-xl tracking-tight text-slate-900">CampusLoop</span>
               <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 border border-indigo-200">
-                Phase 7
+                Phase 8
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium leading-none">Smart Campus Platform</p>
@@ -72,15 +72,15 @@ export const Navbar: React.FC = () => {
 
           {user?.role === 'ADMIN' && (
             <Link
-              to="/admin/users"
-              className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition ${
-                location.pathname === '/admin/users'
+              to="/admin/dashboard"
+              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition ${
+                location.pathname.startsWith('/admin')
                   ? 'bg-purple-50 text-purple-700'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
               }`}
             >
-              <Users className="h-4 w-4 text-purple-600" />
-              <span>Admin Users</span>
+              <LayoutDashboard className="h-4 w-4 text-purple-600" />
+              <span>Admin Dashboard</span>
             </Link>
           )}
         </nav>
@@ -209,12 +209,12 @@ export const Navbar: React.FC = () => {
 
           {user?.role === 'ADMIN' && (
               <Link
-                to="/admin/users"
+                to="/admin/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-purple-700 hover:bg-purple-50"
               >
-                <Users className="h-4 w-4 text-purple-600" />
-                <span>Admin Users</span>
+                <LayoutDashboard className="h-4 w-4 text-purple-600" />
+                <span>Admin Dashboard</span>
               </Link>
             )}
             {isAuthenticated && (
