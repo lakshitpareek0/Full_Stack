@@ -28,7 +28,7 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-xl tracking-tight text-slate-900">CampusLoop</span>
               <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 border border-indigo-200">
-                Phase 8
+                Phase 9
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium leading-none">Smart Campus Platform</p>
