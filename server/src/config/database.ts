@@ -47,12 +47,30 @@ class Database {
       } catch (error) {
         console.warn(`[Database] Connection attempt ${attempt}/${maxRetries} failed: ${(error as Error).message}`);
         if (attempt === maxRetries) {
-          this.isConnecting = false;
           if (env.NODE_ENV === 'production') {
+            this.isConnecting = false;
             throw error;
           }
-          console.warn('[Database] Continuing in offline mode. MongoDB is not reachable yet.');
-          return null;
+          console.warn('[Database] External MongoDB unreachable. Launching built-in local MongoMemoryServer...');
+          try {
+            const { MongoMemoryServer } = await import('mongodb-memory-server');
+            const memoryServer = await MongoMemoryServer.create({
+              instance: { dbName: 'campusloop' },
+            });
+            const memUri = memoryServer.getUri();
+            const memConnection = await mongoose.connect(memUri);
+            this.isConnecting = false;
+            console.log(`[Database] ✅ Connected to built-in MongoDB at ${memUri}`);
+
+            const { seedDemoInternal } = await import('../scripts/seedDemoInternal.js');
+            await seedDemoInternal();
+
+            return memConnection;
+          } catch (memErr) {
+            console.warn('[Database] Built-in MongoMemoryServer fallback failed:', (memErr as Error).message);
+            this.isConnecting = false;
+            return null;
+          }
         }
         await new Promise((resolve) => setTimeout(resolve, retryInterval));
       }

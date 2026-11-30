@@ -1,7 +1,7 @@
 # CampusLoop
 
 > **Smart Campus Marketplace and Lost & Found Platform**  
-> Individual Full-Stack Semester Project (CS1237 Full Stack Application Development)
+> Complete 10-Phase TypeScript MERN Modular Monolith with Socket.IO, Redis, Docker, and CI/CD.
 
 ---
 
@@ -15,23 +15,104 @@ The project is architected as a **TypeScript MERN Modular Monolith** managed usi
 
 ## 🛠️ Technology Stack
 
-### Frontend
-- **Framework:** React 18 with TypeScript
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS
-- **Icons:** Lucide React
-- **Client State & Routing:** React Router v6, TanStack Query v5, Zustand
-- **Networking:** Axios with standardized interceptors
-- **Testing:** Vitest, React Testing Library, JSDOM
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Lucide React, TanStack Query v5, Zustand, Socket.IO Client |
+| **Backend** | Node.js (v20+), Express 4, TypeScript, Socket.IO 4, Mongoose 8 (MongoDB), ioredis 5 (Redis), Multer, Cloudinary, Zod, bcrypt, jsonwebtoken |
+| **Security & Caching** | Helmet, CORS, httpOnly Cookies, Distributed Redis Rate Limiting, Memory Fallback Caching |
+| **Containerization** | Docker, Docker Compose, Nginx Alpine |
+| **CI / CD & Tests** | GitHub Actions, Vitest (92 automated tests passing, 100% pass rate), Supertest |
 
-### Backend
-- **Runtime:** Node.js (v20+)
-- **Framework:** Express.js with TypeScript
-- **Database ODM:** Mongoose (MongoDB Atlas / local MongoDB)
-- **Validation:** Zod
-- **Security:** Helmet, CORS, Cookie-parser, express-rate-limit
-- **Logging:** Morgan
-- **Testing:** Vitest, Supertest
+---
+
+## 🎯 Ten-Phase Implementation Milestones
+
+All 10 phases have been completed and verified against the authoritative specification (`CAMPUSLOOP_RAG.md`):
+
+| Phase | Milestone Title | Documentation Report | Git Commit | Status |
+| :---: | :--- | :--- | :---: | :---: |
+| **01** | Foundation & Architecture | [Phase 1 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_1_IMPLEMENTATION.md) | `f698960` | ✅ Complete |
+| **02** | Authentication & RBAC | [Phase 2 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_2_IMPLEMENTATION.md) | `2991067` | ✅ Complete |
+| **03** | Marketplace Backend API | [Phase 3 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_3_IMPLEMENTATION.md) | `e5a88f4` | ✅ Complete |
+| **04** | Marketplace Frontend & Uploads | [Phase 4 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_4_IMPLEMENTATION.md) | `a5b9d79` | ✅ Complete |
+| **05** | Lost & Found and Claims | [Phase 5 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_5_IMPLEMENTATION.md) | `c0ad0c5` | ✅ Complete |
+| **06** | Real-Time Messaging (Socket.IO) | [Phase 6 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_6_IMPLEMENTATION.md) | `4c78017` | ✅ Complete |
+| **07** | Redis Caching & Rate Limiting | [Phase 7 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_7_IMPLEMENTATION.md) | `20ef5c4` | ✅ Complete |
+| **08** | Admin Dashboard & Analytics | [Phase 8 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_8_IMPLEMENTATION.md) | `7aad953` | ✅ Complete |
+| **09** | Hardening, Docker & CI | [Phase 9 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_9_IMPLEMENTATION.md) | `9a6e6dd` | ✅ Complete |
+| **10** | Final Deployment & Master Guide | [Phase 10 Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_10_IMPLEMENTATION.md) | `phase/10-final` | ✅ Complete |
+
+- 👉 **[Technology Stack Specification](file:///Users/admin/Desktop/campus_loop/tech_stack.md)**
+- 👉 **[Marketplace API Documentation](file:///Users/admin/Desktop/campus_loop/docs/api/marketplace.md)**
+
+---
+
+## 👥 Demo Accounts & Seeder
+
+Run the pre-packaged demo seeder to populate realistic student listings, claims, active chat conversations, and content reports:
+
+```bash
+npm run seed:demo --workspace=server
+```
+
+### Pre-Configured Test Credentials
+
+| Role | Name | Email | Password |
+| :--- | :--- | :--- | :--- |
+| **Administrator** | Campus Administrator | `admin@campusloop.edu` | `AdminPass123!` |
+| **Student (Seller)** | Alice Johnson | `alice@campus.edu` | `CampusLoop2026!` |
+| **Student (Buyer)** | Bob Smith | `bob@campus.edu` | `CampusLoop2026!` |
+| **Student (Reporter)** | Carol Davis | `carol@campus.edu` | `CampusLoop2026!` |
+
+---
+
+## 🚀 Getting Started
+
+### Local Development
+
+```bash
+# 1. Install all dependencies across npm workspaces
+npm install
+
+# 2. Configure environment variables
+cp .env.example .env
+cp server/.env.example server/.env
+cp client/.env.example client/.env
+
+# 3. Seed demo data (optional)
+npm run seed:demo --workspace=server
+
+# 4. Start frontend and backend concurrently
+npm run dev
+```
+
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:5000/api/v1`
+- Health check: `http://localhost:5000/api/v1/health`
+
+### Running with Docker Compose
+
+```bash
+docker compose up -d --build
+```
+
+---
+
+## 🧪 Automated Testing & Verification
+
+```bash
+# Run TypeScript compilation checks across both workspaces:
+npm run typecheck
+
+# Run all 92 automated tests:
+npm run test
+
+# Run code linters:
+npm run lint
+
+# Compile production bundles:
+npm run build
+```
 
 ---
 
@@ -39,151 +120,31 @@ The project is architected as a **TypeScript MERN Modular Monolith** managed usi
 
 ```
 campusloop/
-├── client/                     # Frontend client workspace (React + Vite)
+├── client/                     # Frontend client workspace (React 18 + Vite + Tailwind)
 │   ├── src/
-│   │   ├── components/layout/  # Navbar, Footer, Layout
-│   │   ├── hooks/              # Query and mutation custom hooks
-│   │   ├── lib/                # API client (Axios) and utility helpers
-│   │   ├── pages/              # Route pages (HomePage, NotFoundPage)
-│   │   ├── types/              # Frontend TypeScript definitions
-│   │   ├── App.tsx             # Root application & routing
-│   │   └── main.tsx            # React DOM mounting
-│   ├── index.html
-│   ├── package.json
-│   ├── tailwind.config.js
-│   ├── tsconfig.json
-│   └── vite.config.ts
-├── server/                     # Backend API workspace (Express + Mongoose)
+│   │   ├── components/         # Reusable UI (claims, layout, marketplace, auth)
+│   │   ├── hooks/              # Custom TanStack Query & auth hooks
+│   │   ├── lib/                # API clients (chatApi, claimsApi, marketplaceApi, socket)
+│   │   ├── pages/              # SPA route pages (admin, auth, chat, lost-found, marketplace)
+│   │   ├── types/              # Domain TypeScript types
+│   │   ├── App.tsx             # Root application and route definitions
+│   │   └── main.tsx            # Entry point
+│   ├── Dockerfile              # Production Nginx multi-stage build
+│   └── nginx.conf              # Nginx reverse proxy configuration
+├── server/                     # Backend API workspace (Express + TypeScript)
 │   ├── src/
-│   │   ├── config/             # Environment parsing (Zod) and MongoDB driver
-│   │   ├── middleware/         # Rate limiting, 404 handler, centralized errors
-│   │   ├── modules/health/     # Health check module (controller, service, routes)
-│   │   ├── routes/             # Versioned API routes (/api/v1)
-│   │   ├── utils/              # Standardized API response and AppError classes
-│   │   ├── app.ts              # Express application configuration
-│   │   └── index.ts            # Server entry point and graceful shutdown
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── vitest.config.ts
-├── docs/                       # Technical architecture & specification documents
-│   ├── architecture.md         # System architecture and layer patterns
-│   └── CAMPUSLOOP_RAG.md       # Authoritative 10-phase specification
-├── .env.example                # Canonical environment variable templates
-├── .gitignore                  # Git ignore rules
-├── package.json                # Root npm workspace configuration
-└── README.md                   # Project documentation
+│   │   ├── config/             # Environment, Database, Redis
+│   │   ├── middleware/         # Auth, RateLimiter, DistributedRateLimiter, ErrorHandler
+│   │   ├── modules/            # Domain modules (admin, auth, categories, chat, claims, health, listings, notifications, reports, upload, users)
+│   │   ├── socket/             # Socket.IO connection & event handlers
+│   │   ├── app.ts              # Express configuration
+│   │   └── index.ts            # Entry point & HTTP server
+│   ├── Dockerfile              # Multi-stage non-root Node.js production image
+│   └── src/__tests__/          # 13 backend test suites (84 integration tests)
+├── docs/                       # Technical architecture & phase reports (Phases 1-10)
+├── .github/workflows/ci.yml    # GitHub Actions CI workflow
+├── docker-compose.yml          # Container orchestration (MongoDB, Redis, Server, Client)
+├── vercel.json                 # Vercel deployment manifest
+├── railway.json                # Railway deployment manifest
+└── package.json                # Root npm workspace configuration
 ```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js (>= 18.x or 20.x)
-- npm (>= 9.x)
-- MongoDB instance (MongoDB Atlas connection string or local MongoDB on `mongodb://localhost:27017/campusloop`)
-
-### Installation
-
-Clone the repository and install all dependencies for both workspaces:
-
-```bash
-# Clone repository
-git clone <repo-url>
-cd campus_loop
-
-# Install npm workspaces dependencies
-npm install
-```
-
-### Environment Configuration
-
-Copy `.env.example` templates to `.env`:
-
-```bash
-cp .env.example .env
-cp server/.env.example server/.env
-cp client/.env.example client/.env
-```
-
-### Running Locally
-
-```bash
-# Start both client and server concurrently:
-npm run dev
-
-# Or run separately:
-npm run dev:server   # Starts backend at http://localhost:5000
-npm run dev:client   # Starts frontend at http://localhost:5173
-```
-
-### Verification & Testing
-
-```bash
-# Run TypeScript compilation checks across both workspaces:
-npm run typecheck
-
-# Run automated tests:
-npm run test
-
-# Run code linters:
-npm run lint
-
-# Build production artifacts:
-npm run build
-```
-
----
-
-## 📡 API Health Endpoint
-
-- **Endpoint:** `GET /api/v1/health` (also aliased at `GET /health`)
-- **Sample Response:**
-```json
-{
-  "success": true,
-  "message": "CampusLoop API health check passed",
-  "data": {
-    "status": "UP",
-    "timestamp": "2026-11-26T06:12:00.000Z",
-    "uptimeSeconds": 42,
-    "environment": "development",
-    "version": "1.0.0",
-    "system": {
-      "nodeVersion": "v22.23.2",
-      "platform": "darwin",
-      "memoryUsageMB": { "rss": 45, "heapTotal": 20, "heapUsed": 15 },
-      "freeMemoryMB": 8200,
-      "totalMemoryMB": 16384
-    },
-    "database": {
-      "status": "connected",
-      "connected": true,
-      "name": "campusloop"
-    }
-  }
-}
-```
-
----
-
-## 🎯 Milestones Progress
-
-- 👉 **[Phase 1 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_1_IMPLEMENTATION.md)** (Repository Foundation & Architecture)
-- 👉 **[Phase 2 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_2_IMPLEMENTATION.md)** (Authentication, User Profiles & Authorization)
-- 👉 **[Phase 3 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_3_IMPLEMENTATION.md)** (Marketplace Backend & Database)
-- 👉 **[Phase 4 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_4_IMPLEMENTATION.md)** (Marketplace Frontend & Cloudinary Uploads)
-- 👉 **[Phase 5 Implementation Report](file:///Users/admin/Desktop/campus_loop/docs/PHASE_5_IMPLEMENTATION.md)** (Lost & Found and Ownership Claims)
-- 👉 **[Marketplace API Documentation](file:///Users/admin/Desktop/campus_loop/docs/api/marketplace.md)**
-- 👉 **[Technology Stack Specification](file:///Users/admin/Desktop/campus_loop/tech_stack.md)**
-
-### Phase 5 Complete Checklist
-- [x] Dedicated Lost & Found portal with LOST/FOUND filters and instant search
-- [x] Streamlined report item form with photo upload and location details
-- [x] Claim model with compound indexes and status validation state machine
-- [x] Self-claim and duplicate pending claim prevention
-- [x] Finder ownership claim review workflow with Approve/Reject decisions and feedback
-- [x] Automatic listing resolution to COMPLETED upon claim approval
-- [x] In-app notification model and endpoints for claim status updates
-- [x] Claimant status tracking dashboard (`/claims/my`)
-- [x] 65 automated tests passing across client and server (100% pass rate)
