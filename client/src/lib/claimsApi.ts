@@ -12,6 +12,17 @@ export const claimsApi = {
     return res.data.data.claims;
   },
 
+  async getIncomingClaims() {
+    type IncomingClaim = {
+      _id: string;
+      listingId: { _id: string; title: string } | null;
+      claimantId: { name: string } | null;
+      status: Claim['status'];
+    };
+    const res = await apiClient.get<{ data: { claims: IncomingClaim[] } }>('/claims/incoming');
+    return res.data.data.claims;
+  },
+
   async getMyClaims(): Promise<Claim[]> {
     const res = await apiClient.get<{ success: boolean; data: { claims: Claim[] } }>('/claims/my');
     return res.data.data.claims;

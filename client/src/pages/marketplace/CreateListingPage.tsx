@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { PlusCircle, DollarSign, MapPin, AlertCircle, ArrowLeft } from 'lucide-react';
+import { PlusCircle, IndianRupee, MapPin, AlertCircle, ArrowLeft } from 'lucide-react';
 import { marketplaceApi } from '../../lib/marketplaceApi';
 import { ImageUpload } from '../../components/marketplace/ImageUpload';
 import { ListingType, ListingCondition } from '../../types/marketplace';
@@ -140,9 +140,9 @@ export const CreateListingPage: React.FC = () => {
         {/* Price & Condition */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Price ($ USD) *</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Price (INR) *</label>
             <div className="relative mt-1.5">
-              <DollarSign className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+              <IndianRupee className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
               <input
                 type="number"
                 min="0"

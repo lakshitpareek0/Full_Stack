@@ -1,4 +1,6 @@
 export type ListingType = 'SELL' | 'LOST' | 'FOUND' | 'FREE';
+export const isLostOrFound = (type: ListingType) => type === 'LOST' || type === 'FOUND';
+
 export type ListingCondition = 'NEW' | 'LIKE_NEW' | 'GOOD' | 'FAIR' | 'POOR';
 export type ListingStatus = 'DRAFT' | 'PENDING' | 'ACTIVE' | 'RESERVED' | 'COMPLETED' | 'REJECTED';
 
@@ -64,7 +66,7 @@ export interface CreateListingInput {
   price: number;
   type: ListingType;
   categoryId: string;
-  condition: ListingCondition;
+  condition?: ListingCondition;
   location?: string;
   images?: string[];
   status?: 'ACTIVE' | 'DRAFT';

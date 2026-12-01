@@ -150,6 +150,29 @@ describe('Lost & Found Claims & Notifications Integration Tests', () => {
     expect(notifRes.body.data.notifications[0].type).toBe('CLAIM_SUBMISSION');
   });
 
+  it('shows a submitted claim to the finder and admin and keeps it out of unrelated inboxes', async () => {
+    const admin = await User.create({
+      name: 'Claims Administrator',
+      email: 'claims-admin@campus.edu',
+      passwordHash: claimantA.passwordHash,
+      role: 'ADMIN',
+      status: 'ACTIVE',
+    });
+    for (const token of [finderToken, AuthService.generateToken(admin)]) {
+      const res = await request(app).get('/api/v1/claims/incoming').auth(token, { type: 'bearer' });
+      expect(res.status).toBe(200);
+      expect(res.body.data.claims).toEqual(expect.arrayContaining([expect.objectContaining({
+        _id: claimAId,
+        status: 'PENDING',
+        claimantId: expect.objectContaining({ name: claimantA.name }),
+        listingId: expect.objectContaining({ _id: foundListingId }),
+      })]));
+    }
+    const other = await request(app).get('/api/v1/claims/incoming').auth(unauthorizedToken, { type: 'bearer' });
+    expect(other.status).toBe(200);
+    expect(other.body.data.claims).toEqual([]);
+  });
+
   it('POST /api/v1/claims rejects duplicate pending claim by same claimant (HTTP 409)', async () => {
     const res = await request(app)
       .post('/api/v1/claims')

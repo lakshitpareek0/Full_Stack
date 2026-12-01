@@ -80,7 +80,7 @@ export const ListingFilters: React.FC<ListingFiltersProps> = ({
                 page: 1,
               })
             }
-            placeholder="Min $"
+            placeholder="Min ₹"
             className="w-20 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none"
           />
 
@@ -95,7 +95,7 @@ export const ListingFilters: React.FC<ListingFiltersProps> = ({
                 page: 1,
               })
             }
-            placeholder="Max $"
+            placeholder="Max ₹"
             className="w-20 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none"
           />
 

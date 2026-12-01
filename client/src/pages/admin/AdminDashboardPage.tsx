@@ -1,3 +1,4 @@
+import { IncomingClaims } from '../../components/claims/IncomingClaims';
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -83,6 +84,8 @@ export const AdminDashboardPage: React.FC = () => {
           </button>
         </div>
       </div>
+
+      <IncomingClaims />
 
       {/* Navigation Tabs */}
       <div className="flex border-b border-slate-200">

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Search as SearchIcon, Plus, AlertCircle, Inbox, HelpCircle } from 'lucide-react';
+import { Search as SearchIcon, Plus, AlertCircle, Inbox } from 'lucide-react';
 import { marketplaceApi } from '../../lib/marketplaceApi';
 import { ListingCard } from '../../components/marketplace/ListingCard';
 import { ListingQueryParams } from '../../types/marketplace';
@@ -36,19 +36,10 @@ export const LostAndFoundPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-600 via-amber-700 to-orange-800 p-8 sm:p-12 text-white shadow-lg">
-        <div className="relative z-10 max-w-2xl space-y-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-100 backdrop-blur border border-white/10">
-            <HelpCircle className="h-3.5 w-3.5" />
-            Campus Lost &amp; Found Portal
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Lost Something or Found an Item?
-          </h1>
-          <p className="text-sm sm:text-base text-amber-100">
-            Report lost belongings, search recovered items found on campus grounds, and verify ownership through structured claims.
-          </p>
-
+      <div className="directory-banner found-banner">
+        <div className="relative z-10 max-w-2xl space-y-3">
+          <h1>Lost &amp; Found</h1>
+          <p>Browse recent reports, post a find, or claim an item that belongs to you.</p>
           <div className="pt-2 flex flex-wrap gap-3">
             {isAuthenticated ? (
               <>

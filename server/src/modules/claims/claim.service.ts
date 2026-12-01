@@ -76,6 +76,19 @@ export class ClaimService {
       .populate('claimantId', 'name email avatar role');
   }
 
+  public static async getIncomingClaims(userId: string, role: UserRole) {
+    const filter = role === 'ADMIN'
+      ? {}
+      : { listingId: { $in: await Listing.distinct('_id', { ownerId: userId }) } };
+
+    return Claim.find(filter)
+      .select('listingId claimantId status createdAt')
+      .sort({ createdAt: -1 })
+      .populate('listingId', 'title')
+      .populate('claimantId', 'name')
+      .lean();
+  }
+
   public static async getMyClaims(claimantId: string): Promise<IClaim[]> {
     return Claim.find({ claimantId: new mongoose.Types.ObjectId(claimantId) })
       .sort({ createdAt: -1 })

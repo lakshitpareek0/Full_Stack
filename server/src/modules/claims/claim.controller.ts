@@ -28,6 +28,16 @@ export class ClaimController {
     }
   }
 
+  public static async getIncoming(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const user = req.user!;
+      const claims = await ClaimService.getIncomingClaims(user._id.toString(), user.role);
+      sendSuccess(res, { claims }, 'Incoming ownership claims retrieved');
+    } catch (error) {
+      next(error);
+    }
+  }
+
   public static async getMyClaims(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const claims = await ClaimService.getMyClaims(req.user!._id.toString());

@@ -15,6 +15,7 @@ export const ClaimsReviewList: React.FC<ClaimsReviewListProps> = ({ listingId })
   const { data: claims = [], isLoading, isError } = useQuery<Claim[]>({
     queryKey: ['listing-claims', listingId],
     queryFn: () => claimsApi.getListingClaims(listingId),
+    refetchInterval: 5000,
   });
 
   const reviewMutation = useMutation({

@@ -1,3 +1,4 @@
+import { IncomingClaims } from '../../components/claims/IncomingClaims';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -5,9 +6,13 @@ import { ShieldCheck, ArrowRight, Eye, Inbox, Clock, CheckCircle2, XCircle } fro
 import { claimsApi } from '../../lib/claimsApi';
 import { Claim } from '../../types/lostAndFound';
 
+import { useAuthStore } from '../../stores/authStore';
+
 export const MyClaimsPage: React.FC = () => {
+  const user = useAuthStore((state) => state.user);
   const { data: claims = [], isLoading, isError, error } = useQuery<Claim[]>({
-    queryKey: ['my-claims'],
+    queryKey: ['my-claims', user?.id],
+    refetchInterval: 5000,
     queryFn: claimsApi.getMyClaims,
   });
 
@@ -33,6 +38,8 @@ export const MyClaimsPage: React.FC = () => {
         </Link>
       </div>
 
+      <IncomingClaims />
+      <h2 className="text-lg font-bold">Claims you submitted</h2>
       {isLoading ? (
         <div className="p-12 text-center text-sm text-slate-500 animate-pulse">Loading claims...</div>
       ) : isError ? (

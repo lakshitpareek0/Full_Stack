@@ -1,7 +1,8 @@
+import { isLostOrFound } from '../../types/marketplace';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Save, ArrowLeft, DollarSign, MapPin, AlertCircle, Loader2 } from 'lucide-react';
+import { Save, ArrowLeft, IndianRupee, MapPin, AlertCircle, Loader2 } from 'lucide-react';
 import { marketplaceApi } from '../../lib/marketplaceApi';
 import { ImageUpload } from '../../components/marketplace/ImageUpload';
 import { ListingType, ListingCondition } from '../../types/marketplace';
@@ -173,45 +174,48 @@ export const EditListingPage: React.FC = () => {
               onChange={(e) => setType(e.target.value as ListingType)}
               className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
             >
+              {isLostOrFound(type) && <option value={type}>{type === 'FOUND' ? 'Found item' : 'Lost item'}</option>}
               <option value="SELL">For Sale</option>
               <option value="FREE">Free Giveaway</option>
             </select>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Price ($ USD) *</label>
-            <div className="relative mt-1.5">
-              <DollarSign className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                disabled={type === 'FREE'}
-                required={type === 'SELL'}
-                value={type === 'FREE' ? 0 : price}
-                onChange={(e) => setPrice(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-4 text-sm text-slate-900 disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-600 focus:outline-none"
-              />
+        {!isLostOrFound(type) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Price (INR) *</label>
+              <div className="relative mt-1.5">
+                <IndianRupee className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  disabled={type === 'FREE'}
+                  required={type === 'SELL'}
+                  value={type === 'FREE' ? 0 : price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-4 text-sm text-slate-900 disabled:bg-slate-100 disabled:text-slate-400 focus:border-indigo-600 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Condition *</label>
+              <select
+                value={condition}
+                onChange={(e) => setCondition(e.target.value as ListingCondition)}
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+              >
+                <option value="NEW">Brand New</option>
+                <option value="LIKE_NEW">Like New</option>
+                <option value="GOOD">Good Condition</option>
+                <option value="FAIR">Fair (Noticeable wear)</option>
+                <option value="POOR">Poor (Functional only)</option>
+              </select>
             </div>
           </div>
-
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Condition *</label>
-            <select
-              value={condition}
-              onChange={(e) => setCondition(e.target.value as ListingCondition)}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
-            >
-              <option value="NEW">Brand New</option>
-              <option value="LIKE_NEW">Like New</option>
-              <option value="GOOD">Good Condition</option>
-              <option value="FAIR">Fair (Noticeable wear)</option>
-              <option value="POOR">Poor (Functional only)</option>
-            </select>
-          </div>
-        </div>
+        )}
 
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Pick-up Location</label>

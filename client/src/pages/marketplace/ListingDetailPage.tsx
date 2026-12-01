@@ -1,3 +1,5 @@
+import { isLostOrFound } from '../../types/marketplace';
+import { formatRupees } from '../../lib/utils';
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -144,9 +146,11 @@ export const ListingDetailPage: React.FC = () => {
               <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700 border border-indigo-200">
                 {listing.categoryId?.name}
               </span>
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-                Condition: {listing.condition.replace('_', ' ')}
-              </span>
+              {!isLostOrFound(listing.type) && (
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+                  Condition: {listing.condition.replace('_', ' ')}
+                </span>
+              )}
               <span
                 className={`rounded-full px-3 py-1 text-xs font-bold ${
                   listing.status === 'ACTIVE'
@@ -164,9 +168,11 @@ export const ListingDetailPage: React.FC = () => {
               {listing.title}
             </h1>
 
-            <div className="text-3xl font-black text-indigo-600">
-              {listing.type === 'FREE' ? 'FREE' : `$${listing.price.toFixed(2)}`}
-            </div>
+            {!isLostOrFound(listing.type) && (
+              <div className="text-3xl font-black text-indigo-600">
+                {listing.type === 'FREE' ? 'FREE' : formatRupees(listing.price)}
+              </div>
+            )}
           </div>
 
           {/* Description */}
@@ -305,7 +311,7 @@ export const ListingDetailPage: React.FC = () => {
 
       {/* Owner Claims Review Section for Lost/Found Listings */}
       {isOwner && (listing.type === 'FOUND' || listing.type === 'LOST') && (
-        <div className="pt-8 border-t border-slate-200">
+        <div id="ownership-claims" className="pt-8 border-t border-slate-200">
           <ClaimsReviewList listingId={listing._id} />
         </div>
       )}

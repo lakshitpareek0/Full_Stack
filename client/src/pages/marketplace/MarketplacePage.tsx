@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Plus, ShoppingBag, ArrowRight, ChevronLeft, ChevronRight, Inbox, AlertCircle } from 'lucide-react';
+import { Plus, ArrowRight, ChevronLeft, ChevronRight, Inbox, AlertCircle } from 'lucide-react';
 import { marketplaceApi } from '../../lib/marketplaceApi';
 import { ListingCard } from '../../components/marketplace/ListingCard';
 import { CategoryFilter } from '../../components/marketplace/CategoryFilter';
@@ -47,20 +47,10 @@ export const MarketplacePage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-indigo-950 p-8 sm:p-12 text-white shadow-lg">
-        <div className="relative z-10 max-w-2xl space-y-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200 backdrop-blur border border-white/10">
-            <ShoppingBag className="h-3.5 w-3.5 text-indigo-300" />
-            Verified Student Marketplace
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Buy, Sell &amp; Exchange on Campus
-          </h1>
-          <p className="text-sm sm:text-base text-indigo-200">
-            Find textbooks, dorm furniture, electronics, and supplies directly from fellow students.
-            Safe, local, and zero service fees.
-          </p>
-
+      <div className="directory-banner market-banner">
+        <div className="relative z-10 max-w-2xl space-y-3">
+          <h1>Marketplace</h1>
+          <p>Buy textbooks, electronics, and dorm essentials from students on campus.</p>
           <div className="pt-2 flex flex-wrap gap-3">
             {isAuthenticated ? (
               <Link

@@ -1,3 +1,5 @@
+import { isLostOrFound } from '../../types/marketplace';
+import { formatRupees } from '../../lib/utils';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Tag } from 'lucide-react';
@@ -17,7 +19,7 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
     if (type === 'FREE') return 'FREE';
     if (type === 'LOST') return 'LOST';
     if (type === 'FOUND') return 'FOUND';
-    return `$${price.toFixed(2)}`;
+    return formatRupees(price);
   };
 
   const getStatusBadge = (status: string) => {
@@ -54,9 +56,11 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
 
         {/* Top Badges */}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <span className="rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur">
-            {listing.condition.replace('_', ' ')}
-          </span>
+          {!isLostOrFound(listing.type) && (
+            <span className="rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur">
+              {listing.condition.replace('_', ' ')}
+            </span>
+          )}
           {getStatusBadge(listing.status)}
         </div>
 

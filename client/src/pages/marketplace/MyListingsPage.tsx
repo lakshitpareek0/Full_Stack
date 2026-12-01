@@ -1,3 +1,5 @@
+import { isLostOrFound } from '../../types/marketplace';
+import { formatRupees } from '../../lib/utils';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -68,9 +70,11 @@ export const MyListingsPage: React.FC = () => {
                     >
                       {item.status}
                     </span>
-                    <span className="text-xs font-black text-indigo-600">
-                      {item.type === 'FREE' ? 'FREE' : `$${item.price.toFixed(2)}`}
-                    </span>
+                    {!isLostOrFound(item.type) && (
+                      <span className="text-xs font-black text-indigo-600">
+                        {item.type === 'FREE' ? 'FREE' : formatRupees(item.price)}
+                      </span>
+                    )}
                   </div>
                   <h3 className="line-clamp-1 font-bold text-slate-900 text-sm">{item.title}</h3>
                   <p className="line-clamp-1 text-xs text-slate-500">{item.categoryId?.name}</p>

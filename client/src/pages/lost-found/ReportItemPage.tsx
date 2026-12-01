@@ -4,18 +4,17 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, MapPin, AlertCircle, HelpCircle } from 'lucide-react';
 import { marketplaceApi } from '../../lib/marketplaceApi';
 import { ImageUpload } from '../../components/marketplace/ImageUpload';
-import { ListingType, ListingCondition } from '../../types/marketplace';
+import { ListingType } from '../../types/marketplace';
 
 export const ReportItemPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const initialType = (searchParams.get('type') as ListingType) || 'FOUND';
+  const initialType = searchParams.get('type') === 'LOST' ? 'LOST' : 'FOUND';
 
   const [type, setType] = useState<ListingType>(initialType);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [categoryId, setCategoryId] = useState('');
-  const [condition, setCondition] = useState<ListingCondition>('GOOD');
   const [location, setLocation] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,7 +43,6 @@ export const ReportItemPage: React.FC = () => {
         price: 0,
         type,
         categoryId,
-        condition,
         location,
         images,
         status: 'ACTIVE',
@@ -135,39 +133,21 @@ export const ReportItemPage: React.FC = () => {
           />
         </div>
 
-        {/* Category & Condition */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Category *</label>
-            <select
-              required
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
-            >
-              <option value="">Select item category</option>
-              {categories.map((cat) => (
-                <option key={cat._id} value={cat._id}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Condition</label>
-            <select
-              value={condition}
-              onChange={(e) => setCondition(e.target.value as ListingCondition)}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
-            >
-              <option value="NEW">Brand New</option>
-              <option value="LIKE_NEW">Like New</option>
-              <option value="GOOD">Good Condition</option>
-              <option value="FAIR">Fair / Worn</option>
-              <option value="POOR">Damaged / Scratched</option>
-            </select>
-          </div>
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">Category *</label>
+          <select
+            required
+            value={categoryId}
+            onChange={(e) => setCategoryId(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none"
+          >
+            <option value="">Select item category</option>
+            {categories.map((cat) => (
+              <option key={cat._id} value={cat._id}>
+                {cat.name}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Location */}

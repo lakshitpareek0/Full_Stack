@@ -6,6 +6,7 @@ const router = Router();
 
 // Protected Claim endpoints
 router.post('/', authenticate, ClaimController.submit);
+router.get('/incoming', authenticate, ClaimController.getIncoming);
 router.get('/my', authenticate, ClaimController.getMyClaims);
 router.get('/listing/:listingId', authenticate, ClaimController.getListingClaims);
 router.get('/:id', authenticate, ClaimController.getById);

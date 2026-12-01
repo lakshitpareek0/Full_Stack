@@ -191,14 +191,14 @@ const seedCompleteDemoData = async () => {
       const m1 = await Message.create({
         conversationId: conversation._id,
         senderId: bob._id,
-        content: 'Hi Alice! Would you take $40 for the Calculus textbook?',
+        content: 'Hi Alice! Would you take ₹40 for the Calculus textbook?',
         readBy: [bob._id, alice._id],
       });
 
       const m2 = await Message.create({
         conversationId: conversation._id,
         senderId: alice._id,
-        content: 'Hey Bob, yes $40 works! Can we meet at the Science Library tomorrow at 2pm?',
+        content: 'Hey Bob, yes ₹40 works! Can we meet at the Science Library tomorrow at 2pm?',
         readBy: [alice._id],
       });
 

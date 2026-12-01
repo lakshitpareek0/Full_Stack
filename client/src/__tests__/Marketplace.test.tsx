@@ -39,7 +39,7 @@ describe('Marketplace Components', () => {
     );
 
     expect(screen.getByText('Calculus Early Transcendentals')).toBeDefined();
-    expect(screen.getByText('$45.00')).toBeDefined();
+    expect(screen.getByText('₹45.00')).toBeDefined();
     expect(screen.getByText('LIKE NEW')).toBeDefined();
     expect(screen.getByText('Engineering Library')).toBeDefined();
     expect(screen.getByText('Textbooks & Academics')).toBeDefined();
