@@ -11,15 +11,18 @@ export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/';
+  const from = location.state?.from;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
 
     try {
-      await login({ email, password });
-      navigate(from, { replace: true });
+      const user = await login({ email, password });
+      const path = from?.pathname;
+      const allowed = typeof path === 'string' && /^\/(?![/\\])/.test(path)
+        && (!/^\/admin(?:\/|$)/i.test(path) || user.role === 'ADMIN');
+      navigate(allowed ? { pathname: path, search: from.search, hash: from.hash } : '/', { replace: true });
     } catch (err: any) {
       setErrorMessage(err.message || 'Invalid email or password');
     }
@@ -28,10 +31,10 @@ export const LoginPage: React.FC = () => {
   const handleDemoFill = (role: 'student' | 'admin') => {
     if (role === 'admin') {
       setEmail('admin@campusloop.edu');
-      setPassword('CampusAdmin@2026');
+      setPassword('AdminPass123!');
     } else {
-      setEmail('student@campus.edu');
-      setPassword('Student@123');
+      setEmail('alice@campus.edu');
+      setPassword('CampusLoop2026!');
     }
   };
 

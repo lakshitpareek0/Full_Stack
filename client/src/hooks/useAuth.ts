@@ -1,14 +1,13 @@
 import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { authApi } from '../lib/authApi';
 import { useAuthStore } from '../stores/authStore';
 
-export const useAuth = () => {
-  const queryClient = useQueryClient();
-  const { user, isAuthenticated, isLoading, setUser, logout: clearStore } = useAuthStore();
-
+export function useRestoreSession() {
+  const setUser = useAuthStore((state) => state.setUser);
   // Restore session on application mount
-  const { data: sessionUser, isError, isLoading: isSessionLoading } = useQuery({
+  const { data: sessionUser } = useQuery({
     queryKey: ['auth-session'],
     queryFn: async () => {
       try {
@@ -22,19 +21,20 @@ export const useAuth = () => {
   });
 
   useEffect(() => {
-    if (!isSessionLoading) {
-      if (sessionUser) {
-        setUser(sessionUser);
-      } else if (isError) {
-        setUser(null);
-      }
-    }
-  }, [sessionUser, isSessionLoading, isError, setUser]);
+    if (sessionUser !== undefined) setUser(sessionUser);
+  }, [sessionUser, setUser]);
+}
+
+export const useAuth = () => {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const { user, isAuthenticated, isLoading, setUser, logout: clearStore } = useAuthStore();
 
   // Login Mutation
   const loginMutation = useMutation({
     mutationFn: authApi.login,
-    onSuccess: (newUser) => {
+    onSuccess: async (newUser) => {
+      await queryClient.cancelQueries({ queryKey: ['auth-session'] });
       setUser(newUser);
       queryClient.setQueryData(['auth-session'], newUser);
     },
@@ -43,7 +43,8 @@ export const useAuth = () => {
   // Register Mutation
   const registerMutation = useMutation({
     mutationFn: authApi.register,
-    onSuccess: (newUser) => {
+    onSuccess: async (newUser) => {
+      await queryClient.cancelQueries({ queryKey: ['auth-session'] });
       setUser(newUser);
       queryClient.setQueryData(['auth-session'], newUser);
     },
@@ -52,17 +53,19 @@ export const useAuth = () => {
   // Logout Mutation
   const logoutMutation = useMutation({
     mutationFn: authApi.logout,
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.cancelQueries();
+      navigate('/login', { replace: true, state: null });
+      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'auth-session' });
       clearStore();
       queryClient.setQueryData(['auth-session'], null);
-      queryClient.clear();
     },
   });
 
   return {
     user,
     isAuthenticated,
-    isLoading: isLoading || isSessionLoading,
+    isLoading,
     login: loginMutation.mutateAsync,
     isLoggingIn: loginMutation.isPending,
     loginError: loginMutation.error,

@@ -1,9 +1,11 @@
 import React from 'react';
+import { useRestoreSession } from '../../hooks/useAuth';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 
 export const Layout: React.FC = () => {
+  useRestoreSession();
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Navbar />
